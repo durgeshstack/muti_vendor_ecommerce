@@ -27,7 +27,7 @@ export default function StaffDashboardPage() {
             sidebarItems={STAFFSIDEBAR}
           />
           <main className="flex-1 px-4 pt-4 overflow-y-auto bg-background">
-            <Header  />
+            <Header />
             {activePage === "dashboard" && <Dashboard />}
           </main>
       </SidebarProvider>

@@ -9,6 +9,7 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { api } from '@/lib/api';
 import { useAuthStore, UserState } from '@/store/authStore';
+import { useShopStore } from '@/store/shopStore';
 import { Mail, Lock, Activity, AlertCircle, Store, Sparkles } from 'lucide-react';
 import { DASHBOARD_MAP, ROLES } from '@/lib/contant';
 import { cn } from '@/lib/utils';
@@ -42,9 +43,9 @@ export default function LoginPage({
   const router = useRouter();
   const setUser = useAuthStore((state) => state.setUser);
   const clearUser = useAuthStore((state) => state.clearUser);
+  const setShopData = useShopStore((state) => state.setShopData);
+  const shopData = useShopStore((state) => state.shopData);
   const [resolvedDomain, setResolvedDomain] = React.useState('');
-  const [shopData, setShopData] = React.useState<any>(null);
-
   React.useEffect(() => {
     const resolveParams = async () => {
       const resolved = 'then' in params ? await params : params;

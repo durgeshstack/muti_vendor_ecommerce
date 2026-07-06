@@ -66,9 +66,21 @@ export function middleware(req: NextRequest) {
   }
 
   if (hasToken && isAuthPage) {
-    // Redirect authenticated users trying to access auth pages to dashboard
-    const dashboardUrl = new URL('/dashboard', req.url);
-    return NextResponse.redirect(dashboardUrl);
+    let redirectPath = '/';
+    try {
+      const token = req.cookies.get('accessToken')?.value;
+      if (token) {
+        const payload = JSON.parse(atob(token.split('.')[1]));
+        if (payload.role === 'super_admin') redirectPath = '/super-admin';
+        else if (payload.role === 'admin') redirectPath = '/admin';
+        else if (payload.role === 'staff') redirectPath = '/staff';
+      }
+    } catch (e) {
+      console.error('Failed to parse token in middleware', e);
+    }
+    
+    const targetUrl = new URL(redirectPath, req.url);
+    return NextResponse.redirect(targetUrl);
   }
 
   // Dynamically rewrite path internally to App Router folder /[domain]/path

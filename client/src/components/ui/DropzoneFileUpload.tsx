@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useState } from "react";
-import { useDropzone, DropzoneOptions } from "react-dropzone";
+import { useDropzone, DropzoneOptions, FileRejection, FileError } from "react-dropzone";
 import { cn } from "@/lib/utils";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
@@ -59,8 +59,8 @@ export const renderPreview = (previewUrl: string | Blob | null) => {
 
 interface DropzoneFileUploadProps {
   onChange: (file: File | null) => void;
-  errors?: Record<string, any>;
-  setErrors?: (updater: any) => void;
+  errors?: Record<string, unknown>;
+  setErrors?: (updater: unknown) => void;
   name: string;
   label: string;
   value?: File | string | null;
@@ -104,12 +104,12 @@ export default function DropzoneFileUpload({
   };
 
   const onDrop = useCallback(
-    (acceptedFiles: File[], fileRejections: any[]) => {
+    (acceptedFiles: File[], fileRejections: FileRejection[]) => {
       if (disabled) return;
 
       if (fileRejections.length && setErrors) {
         const rejection = fileRejections[0];
-        const messages = rejection.errors.map((e: any) => {
+        const messages = rejection.errors.map((e: FileError) => {
           switch (e.code) {
             case "file-too-large":
               return `File must be smaller than ${MAX_SIZE_MB} MB.`;
@@ -123,7 +123,7 @@ export default function DropzoneFileUpload({
         // Support both function updaters (useState) and direct objects
         if (typeof setErrors === 'function') {
           try {
-            setErrors((prev: any) => ({ ...prev, [name]: messages.join(" ") }));
+            setErrors((prev: Record<string, unknown>) => ({ ...prev, [name]: messages.join(" ") }));
           } catch {
             setErrors({ [name]: messages.join(" ") });
           }
@@ -136,7 +136,7 @@ export default function DropzoneFileUpload({
 
       if (setErrors && typeof setErrors === 'function') {
         try {
-          setErrors((prev: any) => ({ ...prev, [name]: null }));
+          setErrors((prev: Record<string, unknown>) => ({ ...prev, [name]: null }));
         } catch {}
       }
       
@@ -178,21 +178,28 @@ export default function DropzoneFileUpload({
     if (setErrors && typeof setErrors === 'function') {
       try {
         if (required) {
-          setErrors((prev: any) => ({ ...prev, [name]: "File is required." }));
+          setErrors((prev: Record<string, unknown>) => ({ ...prev, [name]: "File is required." }));
         } else {
-          setErrors((prev: any) => ({ ...prev, [name]: null }));
+          setErrors((prev: Record<string, unknown>) => ({ ...prev, [name]: null }));
         }
       } catch {}
     }
   };
 
-  useEffect(() => {
+  const [prevValue, setPrevValue] = useState<File | string | null>(value || null);
+
+  if (value !== prevValue) {
+    setPrevValue(value || null);
     setFile(value || null);
-  }, [value]);
+  }
 
   // Extract error message safely if it comes from react-hook-form
-  const errorMessage = errors?.[name] 
-    ? (typeof errors[name] === 'string' ? errors[name] : errors[name]?.message)
+  const errorMessage = errors?.[name]
+    ? typeof errors[name] === 'string'
+      ? (errors[name] as string)
+      : typeof (errors[name] as Record<string, unknown>)?.message === 'string'
+      ? ((errors[name] as Record<string, unknown>).message as string)
+      : null
     : null;
 
   return (

@@ -12,7 +12,7 @@ export type ClassValue =
   | undefined
   | ClassDictionary
   | ClassArray
-  | ((state: any) => any); // Allows Base UI state functions
+  | ((state: unknown) => unknown); // Allows Base UI state functions
 
 // Your clean space-collapsing string builder
 function twMerge(...inputs: string[]) {
@@ -23,7 +23,7 @@ function twMerge(...inputs: string[]) {
  * Enhanced clsx that safely extracts text layout strings 
  * from dynamic state functions automatically.
  */
-function clsx(inputs: ClassValue[], stateContext?: any): string {
+function clsx(inputs: ClassValue[], stateContext?: unknown): string {
   const classes: string[] = [];
 
   const handle = (input: ClassValue) => {
@@ -32,10 +32,10 @@ function clsx(inputs: ClassValue[], stateContext?: any): string {
     // 🚀 THE PERMANENT FIX: If it's a function, evaluate it instantly!
     if (typeof input === "function") {
       try {
-        handle(input(stateContext || {}));
+        handle(input(stateContext || {}) as ClassValue);
       } catch {
         // Fallback for cases where state isn't ready
-        handle(input({}));
+        handle(input({}) as ClassValue);
       }
       return;
     }
@@ -72,7 +72,7 @@ export function cn(...inputs: ClassValue[]) {
 /**
  * Global helper to unpack class configurations safely
  */
-export function resolveBaseClass(className: any, state: any): string {
+export function resolveBaseClass(className: unknown, state: unknown): string {
   if (!className) return "";
-  return typeof className === "function" ? className(state) || "" : className;
+  return typeof className === "function" ? (className as (state: unknown) => string)(state) || "" : (className as string);
 }

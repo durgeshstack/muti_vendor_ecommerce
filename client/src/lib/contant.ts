@@ -1,4 +1,4 @@
-import { LayoutDashboard, Store, Users, Settings } from "lucide-react";
+import { LayoutDashboard, Store } from "lucide-react";
 
 export enum ROLES {
   "SUPER_ADMIN" = "super_admin",
