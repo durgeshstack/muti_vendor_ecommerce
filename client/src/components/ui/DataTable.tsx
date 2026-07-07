@@ -145,7 +145,7 @@ export default function DataTable<T extends { id: string | number }>({
                   <TableHead 
                     key={idx} 
                     className={cn(
-                      "px-6 py-4 text-foreground uppercase text-[11px] tracking-wider font-bold whitespace-nowrap",
+                      "px-3 py-2 text-foreground uppercase text-[11px] tracking-wider font-bold whitespace-nowrap text-left",
                       col.className
                     )}
                   >
@@ -159,7 +159,7 @@ export default function DataTable<T extends { id: string | number }>({
                 data.map((item, index) => (
                   <TableRow key={item.id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/40 transition-colors">
                     {columns.map((col, idx) => (
-                      <TableCell key={idx} className={cn("px-6 py-4", col.className)}>
+                      <TableCell key={idx} className={cn("px-3 py-2 ", col.className)}>
                         {col.cell ? col.cell(item, startIndex + index) : col.accessorKey ? String(item[col.accessorKey] ?? "") : null}
                       </TableCell>
                     ))}

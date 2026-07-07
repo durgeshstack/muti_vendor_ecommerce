@@ -11,10 +11,17 @@ import { Activity } from 'lucide-react';
 export default function AuthProvider({ children }: { children: React.ReactNode }) {
   const { user, setUser, clearUser } = useAuthStore();
   const [loading, setLoading] = useState(true);
+  const [isMounted, setIsMounted] = useState(false);
   const pathname = usePathname();
   const router = useRouter();
 
   useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
+  useEffect(() => {
+    if (!isMounted) return;
+
     const isAuthPage =
       pathname?.endsWith('/login') ||
       pathname?.endsWith('/register') ||
@@ -68,7 +75,7 @@ export default function AuthProvider({ children }: { children: React.ReactNode }
     };
 
     checkSession();
-  }, [pathname, router]);
+  }, [pathname, router, isMounted]);
 
   const isProtectedPage =
     pathname?.includes('/dashboard') ||

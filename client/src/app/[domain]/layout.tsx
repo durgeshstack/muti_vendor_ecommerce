@@ -19,7 +19,10 @@ export async function generateMetadata({ params }: Omit<Props, 'children'>): Pro
   }
 
   try {
-    const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5001/api';
+    let apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5001/api';
+    if (apiUrl.startsWith('/')) {
+      apiUrl = 'http://localhost:5001' + apiUrl;
+    }
     const response = await fetch(`${apiUrl}/v1/shops/resolve?domain=${domain}`, { 
       next: { revalidate: 3600 } 
     });

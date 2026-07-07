@@ -35,11 +35,15 @@ export const uploadFile = async (
       resumable: false,
     });
 
-    // Make the file publicly readable
-    await file.makePublic();
+    try {
+      // Make the file publicly readable (may fail if uniform bucket-level access is enforced)
+      await file.makePublic();
+    } catch (e) {
+      console.warn('[Firebase Storage] Could not make public (might be using uniform bucket-level access):', (e as Error).message);
+    }
 
-    // Standard Google Cloud Storage public URL format
-    return `https://storage.googleapis.com/${bucket.name}/${destinationPath}`;
+    // Return the Firebase Storage download URL format
+    return `https://firebasestorage.googleapis.com/v0/b/${bucket.name}/o/${encodeURIComponent(destinationPath)}?alt=media`;
   } catch (error) {
     const message = error instanceof Error ? error.message : 'Unknown error';
     console.warn('[Firebase Storage] Upload failed. Falling back to default mock asset URL. Error:', message);

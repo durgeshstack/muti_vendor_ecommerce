@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import multer from 'multer';
+import { upload } from '../../middlewares/multer.middleware';
 import { createShop, getShopById, updateShop, getAllShops, deleteShop, resolveShop } from './shops.controller';
 import { authenticate, authorize } from '../../middlewares/auth.middleware';
 import { validate } from '../../middlewares/validate';
@@ -8,16 +8,8 @@ import { z } from 'zod';
 
 const router = Router();
 
-// GET /api/v1/shops/resolve (Public endpoint to resolve shop metadata)
-router.get('/resolve', resolveShop);
 
-// Configure Multer storage engine in memory
-const upload = multer({
-  storage: multer.memoryStorage(),
-  limits: {
-    fileSize: 5 * 1024 * 1024, // limit size to 5MB
-  },
-});
+router.get('/resolve', resolveShop);
 
 const logoFields = upload.fields([
   { name: 'logo_small', maxCount: 1 },

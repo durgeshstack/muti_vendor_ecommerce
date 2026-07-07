@@ -23,8 +23,12 @@ export  interface ShopLogoFilesState {
   logo_large: File | null;
 }
 
-export interface  SidebarItem {
+export interface SidebarItem {
     id: string;
     name: string;
     icon: ForwardRefExoticComponent<Omit<LucideProps, "ref"> & RefAttributes<SVGSVGElement>>;
+    subItems?: {
+      id: string;
+      name: string;
+    }[];
 }

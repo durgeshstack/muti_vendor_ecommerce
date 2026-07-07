@@ -24,6 +24,14 @@ export const SUPERADMINSIDEBAR = [
     name: "Manage Shops",
     icon: Store,
   },
+  {
+    id: "master",
+    name: "Master",
+    icon: Store,
+    subItems: [
+      { id: "manage-brands", name: "Brands" },
+    ]
+  }
 ];
 
 export const ADMINSIDEBAR = [
@@ -32,6 +40,14 @@ export const ADMINSIDEBAR = [
     name: "Dashboard",
     icon: LayoutDashboard,
   },
+  {
+    id: "master",
+    name: "Master",
+    icon: Store,
+    subItems: [
+      { id: "manage-brands", name: "Brands" },
+    ]
+  }
 ];
 
 export const STAFFSIDEBAR = [

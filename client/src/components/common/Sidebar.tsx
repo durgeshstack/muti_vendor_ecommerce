@@ -9,6 +9,9 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarGroup,
+  SidebarMenuSub,
+  SidebarMenuSubItem,
+  SidebarMenuSubButton,
 } from "@/components/ui/sidebar";
 import { SidebarItem } from "@/lib/types";
 import { useUpdateQueryParams } from "@/hooks/useUpdateQueryParams";
@@ -67,15 +70,19 @@ export default function Sidebar({
           <SidebarMenu className="space-y-1">
             {sidebarItems.map((item) => {
               const Icon = item.icon;
-              const isActive = activePage === item.id;
+              const hasSubItems = item.subItems && item.subItems.length > 0;
+              const isSubItemActive = hasSubItems && item.subItems!.some(sub => sub.id === activePage);
+              const isActive = activePage === item.id || isSubItemActive;
 
               return (
                 <SidebarMenuItem key={item.id}>
                   <SidebarMenuButton
                     isActive={isActive}
-                    onClick={() =>
-                      setQueryParams({ page: item.id, action: null, id: null })
-                    }
+                    onClick={() => {
+                        if (!hasSubItems) {
+                          setQueryParams({ page: item.id, action: null, id: null });
+                        }
+                    }}
                     className={cn(
                       "w-full flex items-center gap-3 px-3 py-5 rounded-lg text-sm font-medium transition-colors",
                       isActive
@@ -86,6 +93,29 @@ export default function Sidebar({
                     <Icon className="w-4 h-4 shrink-0" />
                     <span>{item.name}</span>
                   </SidebarMenuButton>
+
+                  {hasSubItems && (
+                    <SidebarMenuSub className="mt-1 border-zinc-800">
+                      {item.subItems!.map((subItem) => (
+                        <SidebarMenuSubItem key={subItem.id}>
+                          <SidebarMenuSubButton
+                            isActive={activePage === subItem.id}
+                            onClick={() =>
+                              setQueryParams({ page: subItem.id, action: null, id: null })
+                            }
+                            className={cn(
+                              "text-xs px-3 py-2 cursor-pointer transition-colors",
+                              activePage === subItem.id
+                                ? "text-white font-semibold"
+                                : "text-zinc-400 hover:text-white"
+                            )}
+                          >
+                            <span>{subItem.name}</span>
+                          </SidebarMenuSubButton>
+                        </SidebarMenuSubItem>
+                      ))}
+                    </SidebarMenuSub>
+                  )}
                 </SidebarMenuItem>
               );
             })}

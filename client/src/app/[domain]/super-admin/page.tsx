@@ -12,6 +12,7 @@ import { SUPERADMINSIDEBAR } from "@/lib/contant";
 import Dashboard from "@/components/super-admin/Dashboard";
 import ShopList from "@/components/super-admin/manage-shop/ShopList";
 import RoleGuard from "@/components/common/RoleGuard";
+import BrandList from "@/components/common/manage-brands/BrandList";
 
 // Form schema for shop create/edit
 
@@ -32,6 +33,7 @@ export default function AdminPanelPage() {
             <Header />
             {activePage === "dashboard" && <Dashboard />}
             {activePage === "manage-shop" && <ShopList />}
+            {activePage === "manage-brands" && <BrandList />}
           </main>
      
       </SidebarProvider>

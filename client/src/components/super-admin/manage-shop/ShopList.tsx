@@ -58,9 +58,9 @@ const ShopList = () => {
   const columns = [
      {
       header: "Action",
-      className: "text-center",
+      className: "",
       cell: (shop: any) => (
-        <div className="flex justify-center gap-2">
+        <div className="flex gap-2">
           <button
             onClick={() => setDeleteConfirmId(shop.id)}
             className="w-8 h-8 flex items-center justify-center rounded border border-red-500/30 text-red-400 hover:bg-red-500/10 transition-colors"
@@ -90,9 +90,9 @@ const ShopList = () => {
 
     {
       header: "Image",
-      className: "text-center",
+      className: "",
       cell: (shop: any) => (
-        <div className="flex justify-center">
+        <div className="flex">
           <img
             src={shop.logo_small || '/placeholder.png'}
             alt="logo"
@@ -103,27 +103,27 @@ const ShopList = () => {
     },
     {
       header: "Name",
-      className: "text-center",
+      className: "",
       cell: (shop: any) => (
-        <span className="text-sm text-foreground font-semibold block text-center">
+        <span className="text-sm text-foreground font-semibold block">
           {shop.shop_name}
         </span>
       ),
     },
     {
       header: "Domain",
-      className: "text-center",
+      className: "",
       cell: (shop: any) => (
-        <span className="text-[11px] text-slate-400 block font-bold text-center uppercase tracking-wider">
+        <span className="text-[11px] text-slate-400 block font-bold uppercase tracking-wider">
           {shop.domain || shop.subdomain}
         </span>
       ),
     },
     {
       header: "Email",
-      className: "text-center",
+      className: "",
       cell: (shop: any) => (
-        <div className="flex items-center justify-center gap-2 group">
+        <div className="flex items-center gap-2 group">
           <span className="text-sm font-medium text-slate-300">{shop.email}</span>
           <button onClick={() => navigator.clipboard.writeText(shop.email)} className="text-slate-500 hover:text-white transition-colors opacity-0 group-hover:opacity-100">
             <Copy className="w-3.5 h-3.5" />
@@ -133,9 +133,9 @@ const ShopList = () => {
     },
     {
       header: "Mobile",
-      className: "text-center",
+      className: "",
       cell: (shop: any) => (
-        <div className="flex items-center justify-center gap-2 group">
+        <div className="flex items-center gap-2 group">
           <span className="text-sm font-medium text-slate-300">{shop.phone || 'N/A'}</span>
           <button onClick={() => navigator.clipboard.writeText(shop.phone || '')} className="text-slate-500 hover:text-white transition-colors opacity-0 group-hover:opacity-100">
             <Copy className="w-3.5 h-3.5" />
@@ -145,9 +145,9 @@ const ShopList = () => {
     },
     {
       header: "Status",
-      className: "text-center",
+      className: "",
       cell: (shop: any) => (
-        <div className="flex justify-center">
+        <div className="flex">
           <span
             className={cn(
               "inline-flex px-3 py-1 rounded-md text-[10px] uppercase tracking-wider font-bold border",

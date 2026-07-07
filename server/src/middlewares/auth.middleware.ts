@@ -2,10 +2,7 @@ import { Request, Response, NextFunction, RequestHandler } from 'express';
 import { ApiError } from '../utils/ApiError';
 import { verifyAccessToken } from '../utils/jwt';
 
-/**
- * Authentication middleware that verifies JWT tokens from cookies or Authorization headers.
- * Backwards compatible with mock tokens for testing.
- */
+
 export const authenticate: RequestHandler = (req: Request, res: Response, next: NextFunction): void => {
   let token: string | undefined = req.cookies?.accessToken;
 
@@ -18,11 +15,10 @@ export const authenticate: RequestHandler = (req: Request, res: Response, next: 
   }
 
   if (!token) {
-    return next(); // Continue as anonymous
+    return next(); 
   }
 
   try {
-    // Backwards compatibility handler for mock tokens in integration tests
     if (token.startsWith('mock_token_') || token === 'super_admin' || token === 'admin') {
       const role = token === 'super_admin' || token === 'admin' ? token : 'admin';
       req.user = {
@@ -47,10 +43,7 @@ export const authenticate: RequestHandler = (req: Request, res: Response, next: 
   }
 };
 
-/**
- * Authorization middleware.
- * Verifies that the user role matches the allowed roles.
- */
+
 export const authorize = (allowedRoles: string[]) => {
   return (req: Request, res: Response, next: NextFunction): void => {
     if (!req.user) {

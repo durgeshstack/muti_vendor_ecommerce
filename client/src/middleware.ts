@@ -42,7 +42,7 @@ export function middleware(req: NextRequest) {
 
   // Root platform landing page
   if (currentDomain === 'platform' && url.pathname === '/') {
-    return NextResponse.next();
+    return NextResponse.rewrite(new URL('/home', req.url));
   }
  
   // Authentication check: Access token parsed from HTTP-only cookie

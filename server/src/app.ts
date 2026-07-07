@@ -4,6 +4,7 @@ import helmet from 'helmet';
 import cookieParser from 'cookie-parser';
 import usersRoutes from './modules/users/users.routes';
 import shopsRoutes from './modules/shops/shops.routes';
+import brandsRoutes from './modules/brands/brands.routes';
 import { errorHandler } from './middlewares/errorHandler';
 import { ApiError } from './utils/ApiError';
 import { env } from './config/env';
@@ -42,6 +43,7 @@ app.use(express.urlencoded({ extended: true }));
 // Feature routes mapping
 app.use('/api/users', usersRoutes);
 app.use('/api/v1/shops', shopsRoutes);
+app.use('/api/v1/brands', brandsRoutes);
 
 // Health check endpoint
 app.get('/health', (req: Request, res: Response) => {

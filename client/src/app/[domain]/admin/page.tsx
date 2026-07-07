@@ -10,6 +10,7 @@ import { ADMINSIDEBAR } from "@/lib/contant";
 import Dashboard from "@/components/super-admin/Dashboard";
 import RoleGuard from "@/components/common/RoleGuard";
 import { useShopStore } from "@/store/shopStore";
+import BrandList from "@/components/common/manage-brands/BrandList";
 
 export default function AdminDashboardPage() {
   const searchParams = useSearchParams();
@@ -30,8 +31,10 @@ export default function AdminDashboardPage() {
           <main className="flex-1 px-4 pt-4 overflow-y-auto bg-background">
             <Header />
             {activePage === "dashboard" && <Dashboard />}
+            {activePage === "manage-brands" && <BrandList />}
           </main>
       </SidebarProvider>
+
     </RoleGuard>
   );
 }
